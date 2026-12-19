@@ -1,0 +1,238 @@
+<!doctype html><html lang="vi"><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><title>Biology | Reflex arc • Cung phản xạ</title>
+<style>
+*{box-sizing:border-box}body{background:#061628;color:#effaff;margin:0;font:15px Arial}main{max-width:1180px;margin:auto;padding:8px}header,nav,footer,#options,.group{display:flex;gap:6px;align-items:center;flex-wrap:wrap}header{padding:3px 4px 10px;border-bottom:1px solid #284159}img{width:46px}strong{color:#68efd4}h1{font-size:20px;margin:0 auto 0 10px}small{display:block;font-size:.86em;color:#bfd7eb;font-weight:400;margin-top:3px}button,select{cursor:pointer;background:#153149;color:white;border:1px solid #315571;border-radius:8px;font:600 14px Arial;padding:8px 11px}button:hover{border-color:#67f8dc}button.on,#play{color:#062634;background:#68efd4}button.on small{color:#0c4547}#options{justify-content:space-between;margin:8px 0}nav{align-items:stretch}nav button{flex:1;padding:6px 3px}canvas{width:100%;display:block;cursor:pointer}#note{margin:6px 0 9px;padding:10px 16px;background:#103049;border-left:4px solid #60e8cd;border-radius:8px;font-size:16px;line-height:1.35}#note small{font-size:15px;color:#c3dcec}footer{padding:4px 0;justify-content:center}input{flex:1;min-width:95px;accent-color:#68efd4}#time{font-variant-numeric:tabular-nums}#note b{color:#75f1d6}.group{gap:4px}
+@media(max-width:940px){button,select{font-size:13px;padding:6px}h1{font-size:17px}#options{justify-content:center}#note,#note small{font-size:14px}}
+@media(max-width:680px){header,.group{justify-content:center}h1{margin:0;text-align:center;width:100%;order:5}nav button{flex:1 1 29%}input{order:6;flex-basis:100%}#note{padding:7px}main{padding:4px}}
+#options .group{align-items:stretch}#options button{padding:7px 9px}#key{color:#bed8e7;text-align:center;font-size:14px;margin:8px 0}#note{min-height:76px}
+#options label{font-size:13px;color:#bad4e7;align-self:center;padding:3px}
+@media(max-width:1020px){nav button{flex:1 1 21%}#options{justify-content:center}}
+@media(max-width:520px){nav button{flex-basis:29%}#options button{font-size:12px;padding:5px}#key{font-size:12px}}
+#options label{padding:4px}#note{display:flex;align-items:center;line-height:1.35}nav button{font-size:13px}#key span{display:inline-block;margin:0 8px}#options{justify-content:space-between}
+@media(max-width:960px){#options{justify-content:center}#options button{font-size:12px;padding:6px}#note{font-size:14px}}@media(max-width:520px){#options label{display:none}#options .group{flex-wrap:nowrap}#options button{padding:5px}nav button{font-size:12px}#note small{font-size:13px}}#options button{font-size:13px;padding:7px}#options label{font-weight:600}#options{justify-content:center;gap:16px}#note{min-height:83px}
+@media(max-width:1050px){#options{gap:6px}#options button{font-size:12px;padding:6px}#options label{display:none}}
+@media(max-width:640px){#options button{font-size:11px;padding:5px}#options .group{flex-wrap:wrap}#options{gap:4px}} </style>
+<main><header><img id="logo" alt="DTV"><strong>Biology</strong><h1 id="heading"></h1><div class="group" id="langs"></div></header>
+<section id="options"><div class="group" id="stim"></div><div class="group" id="mode"></div><div class="group" id="levels"></div></section>
+<canvas id="cv" width="1200" height="532"></canvas><div id="note"></div><div id="key" style="color:#bcd5e6;font-size:13px;text-align:center;margin:5px 0 9px"></div><nav id="tabs"></nav>
+<footer><button id="play"></button><button id="reset">↺</button><button id="prev">◀</button><button id="next">▶</button><input id="seek" type="range" min="0" step=".01"><span id="time"></span><select id="speed"></select><button id="full">⛶</button></footer></main>
+<script>
+const emblem=new Image();emblem.src='data:image/webp;base64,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';
+const c=cv.getContext('2d'),old='#84caff',fresh='#55ecc7',rna='#ffc35f',ink='#061628',white='#f3f9ff',soft='#c2d7e8',colors={A:'#63e6ae',T:'#ff8e9d',G:'#ffd05d',C:'#76bfff',U:'#dfadff'},comp={A:'T',T:'A',G:'C',C:'G'};
+let t=0,last=null,running=true;
+function text(s,x,y,n,color=white,align='center',w=700){c.fillStyle=color;c.textAlign=align;c.font=w+' '+n+'px Liberation Sans, Arial';c.fillText(s,x,y)}
+function bar(x,y,u,z,col,w=3){c.strokeStyle=col;c.lineWidth=w;c.beginPath();c.moveTo(x,y);c.lineTo(u,z);c.stroke()}
+function box(x,y,w,h,col,r=9){c.fillStyle=col;c.beginPath();c.roundRect(x,y,w,h,r);c.fill()}
+const blue='#449ffd',red='#ff6579',O='#67f8dc',C='#ffce65',pi=Math.PI;
+function oval(x,y,a,b,col,edge,w=2,angle=0){c.beginPath();c.ellipse(x,y,a,b,angle,0,pi*2);c.fillStyle=col;c.fill();if(edge){c.strokeStyle=edge;c.lineWidth=w;c.stroke()}}
+function vec(x,y,u,z,col,w=4){let a=Math.atan2(z-y,u-x);bar(x,y,u,z,col,w);for(let q of [-.58,.58])bar(u,z,u-12*Math.cos(a+q),z-12*Math.sin(a+q),col,w)}
+function curve(s){let a=Math.max(0,Math.min(1,s));return a*a*(3-2*a)}
+
+const $=id=>document.getElementById(id);
+$('logo').src=emblem.src;
+function pair(s){let [a,b]=s.split('|');return !b||b===a?[a]:lang?[lang===1?a:b]:[a,b]}
+function html(s){let [a,b]=pair(s);return a+(b?'<small>'+b+'</small>':'')}
+function one(s){return pair(s).join(' / ')}
+function lab(s,x,y,n=19,col=white,w=390){
+ let ls=pair(s);ls.forEach((q,i)=>{let size=i?n-2:n;c.font='bold '+size+'px Arial';size=Math.min(size,size*w/Math.max(1,c.measureText(q).width));text(q,x,y+(i?1.08*n:0),size,i?soft:col)})
+}
+function dot(x,y,r,col){oval(x,y,r,r,col)}
+function shape(d,a,b,w=3){let p=new Path2D(d);if(a){c.fillStyle=a;c.fill(p)}if(b){c.strokeStyle=b;c.lineWidth=w;c.stroke(p)}}
+function travel(path,f){f=Math.max(0,Math.min(.99999,f))*(path.length-1);let i=Math.floor(f),q=f-i;return path[i].map((x,j)=>x+(path[i+1][j]-x)*q)}
+function pipe(path,col,w){c.beginPath();path.forEach(([x,y],i)=>i?c.lineTo(x,y):c.moveTo(x,y));c.strokeStyle=col;c.lineWidth=w;c.stroke()}
+function stream(path,v,col,n=4,r=6){for(let i=0;i<n;i++){let [x,y]=travel(path,(i/n+v)%1);dot(x,y,r,col)}}
+function group(id,labels,index,handle,stack=false){
+ let el=$(id);el.replaceChildren();labels.forEach((s,i)=>{let b=document.createElement('button');b.innerHTML=stack?html(s):one(s);b.className=i===index?'on':'';b.onclick=()=>handle(i);el.append(b)})
+}
+let lang=0,level=0,stimulus=1,mode=0,step=-1;
+const duration=()=>49,sen='#58d5ff',mot='#ff887e',up='#c6a4ff',gold='#ffe278',panel='#0d253b',skin='#e69e76';
+const phases=[
+['Stimulus|Kích thích','Watch the fingertip approach the surface. Compare warmth with potentially harmful heat in this simulation only.|Quan sát đầu ngón tay tiến gần bề mặt. Chỉ thử so sánh mức ấm và nóng có thể gây tổn thương trong mô phỏng.',
+'Heat transfers from the surface to the skin. The response depends on both temperature and exposure time. The clock shows slowed teaching time.|Nhiệt truyền từ bề mặt đến da. Đáp ứng phụ thuộc cả nhiệt độ và thời gian tiếp xúc. Đồng hồ hiển thị thời gian mô phỏng đã làm chậm.'],
+['Receptor|Thụ thể','Potentially damaging heat activates sensory nerve endings in the skin. They convert the stimulus into an electrical signal.|Nhiệt có khả năng gây tổn thương kích hoạt các đầu tận cùng thần kinh cảm giác ở da. Chúng chuyển kích thích thành tín hiệu điện.',
+'Heat-sensitive channels in nociceptor endings open. If the local depolarization reaches threshold, action potentials are generated.|Kênh ion nhạy nhiệt tại đầu tận cùng của thụ thể đau mở. Nếu khử cực cục bộ đạt ngưỡng, điện thế hoạt động được hình thành.'],
+['Sensory neuron|Neuron cảm giác','Impulses travel from the skin toward the spinal cord along a sensory neuron. Follow the blue signal.|Xung truyền từ da về tủy sống theo neuron cảm giác. Hãy theo dõi tín hiệu màu xanh lam.',
+'The sensory neuron has its cell body in the dorsal root ganglion. Its central branch enters the spinal cord through the dorsal root.|Thân neuron cảm giác nằm ở hạch rễ sau. Nhánh trung ương đi qua rễ sau để vào tủy sống.'],
+['Spinal circuit|Mạch tủy sống','In the spinal cord, the signal passes through interneurons. A parallel pathway carries information toward the brain.|Trong tủy sống, tín hiệu đi qua các neuron trung gian. Một đường song song đưa thông tin lên não.',
+'Ca²⁺ entry triggers transmitter release at a chemical synapse. Excitatory and inhibitory interneurons coordinate the response. A projection neuron relays information upward.|Ca²⁺ đi vào kích hoạt giải phóng chất dẫn truyền tại synapse hóa học. Neuron trung gian kích thích và ức chế phối hợp đáp ứng. Neuron chiếu chuyển thông tin lên não.'],
+['Motor neuron|Neuron vận động','Motor impulses leave the spinal cord and travel toward the flexor. The spinal circuit does not wait for a command from the brain.|Xung vận động rời tủy sống và truyền tới cơ gấp. Mạch phản xạ tủy không cần chờ lệnh từ não.',
+'Motor axons exit through the ventral root. At the neuromuscular junction, acetylcholine activates receptors on the muscle fiber.|Sợi trục vận động ra khỏi tủy qua rễ trước. Tại synapse thần kinh – cơ, acetylcholine hoạt hóa thụ thể trên sợi cơ.'],
+['Effector|Cơ đáp ứng','The flexor contracts and shortens. The opposing extensor relaxes. The elbow bends and the hand moves away.|Cơ gấp co và ngắn lại. Cơ duỗi đối kháng giãn. Khuỷu tay gập, đưa bàn tay ra xa vật nóng.',
+'Excitation of flexor motor neurons and inhibition of opposing extensor motor neurons facilitate withdrawal. This is reciprocal inhibition.|Neuron vận động chi phối cơ gấp được kích thích, còn neuron vận động chi phối cơ duỗi đối kháng bị ức chế. Đây là hiện tượng ức chế đối ứng.'],
+['Response|Đáp ứng','The spinal cord coordinates withdrawal. Signals ascending to the brain contribute to conscious pain perception. The two processes overlap.|Tủy sống phối hợp phản xạ rụt tay. Tín hiệu lên não góp phần tạo cảm giác đau có ý thức. Hai quá trình diễn ra chồng lấp về thời gian.',
+'Ascending pathways relay nociceptive information to brain networks. The timing of awareness relative to movement varies. The animation is schematic.|Đường dẫn truyền hướng lên đưa thông tin về kích thích gây hại tới các mạng neuron ở não. Thời điểm nhận biết đau so với vận động có thể thay đổi.']
+];
+const warm='Warmth can be sensed without triggering a painful withdrawal reflex. Only the protective pathway is shown.|Ta vẫn có thể cảm nhận độ ấm mà không xuất hiện phản xạ rụt tay do đau. Hình chỉ mô tả đường phản xạ bảo vệ.';
+const sBlock='The sensory signal stops before reaching the spinal cord. It cannot trigger withdrawal or reach the brain through the illustrated pathway.|Tín hiệu cảm giác bị chặn trước khi vào tủy. Tín hiệu này không gây rụt tay và không lên não qua đường đang minh họa.';
+const mBlock='The signal reaches the spinal cord and can ascend to the brain. The interrupted motor path prevents the illustrated flexor from withdrawing the hand.|Tín hiệu đến tủy và vẫn có thể lên não. Đường vận động bị ngắt nên cơ gấp trong mô hình không làm tay rụt lại.';
+function state(v){
+ let hot=stimulus>0,cord=hot&&mode!==1,motor=cord&&mode!==2;
+ return {hot,cord,motor,contact:v>=5.6&&(!motor||v<35.4),flex:motor?curve((v-35)/4):0,brain:cord&&v>=38};
+}
+function tag(s,x,y,w,col=white,n=17){box(x-w/2,y-19,w,lang?29:46,'#081b2ef5',9);lab(s,x,y,n,col,w-9)}
+function glow(x,y,col,r=24){let g=c.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,col);g.addColorStop(1,col+'00');dot(x,y,r,g);dot(x,y,r*.31,white)}
+function cut(x,y){dot(x,y,17,'#7d293d');bar(x-7,y-7,x+7,y+7,white,3);bar(x+7,y-7,x-7,y+7,white,3)}
+function send(path,q,col,block=false){
+ pipe(path,col,4);
+ if(q>=0){let n=stimulus===2?5:3;for(let i=0;i<n;i++){
+ let p=q-i*(stimulus===2?.065:.11);if(p>=0&&p<=(block?.5:1))glow(...travel(path,p),col,17)}}
+ if(block)cut(...travel(path,.5))
+}
+function muscle(a,b,w,col){
+ let dx=b[0]-a[0],dy=b[1]-a[1],len=Math.hypot(dx,dy);
+ c.save();c.translate(...a);c.rotate(Math.atan2(dy,dx));
+ bar(0,0,len,0,'#ffe1bd',11);
+ let g=c.createLinearGradient(0,-w,0,w);g.addColorStop(0,'#ffbc91');g.addColorStop(.4,col);g.addColorStop(1,'#841d43');
+ oval(len*.48,0,len*.41,w,g,'#ffc3af',1.6);
+ for(let d=-2;d<=2;d++)bar(len*.22,d*w*.28,len*.75,d*w*.28,'#ffc6a577',1.8);c.restore()
+}
+function arm(v,s){
+ const q=s.flex,el=[170,335],angle=.078-.43*(1-curve(v/5.6))-.99*q;
+ function pt(x,y){return [el[0]+x*Math.cos(angle)-y*Math.sin(angle),el[1]+x*Math.sin(angle)+y*Math.cos(angle)]}
+ let tip=pt(286,27);
+ lab('Withdrawal reflex|Phản xạ rụt tay',280,32,21,O,470);
+ box(362,409,171,43,'#324459',9);box(375,393,146,21,'#642b3b',6);
+ let col=[gold,'#ff854f','#ff574a'][stimulus];bar(362,389,529,389,col,9);
+ for(let j=0;j<5;j++){
+ let a=384+j*32;for(let n=0;n<3;n++){let p=(v*.55+n/3)%1;c.save();c.globalAlpha=.66*(1-p);bar(a+Math.sin(p*6)*4,380-57*p,a+Math.sin(p*6+1)*4,370-57*p,col,3);c.restore()}}
+ lab(['Warm surface|Bề mặt ấm','Hot surface|Bề mặt nóng','Stronger heat|Nóng hơn'][stimulus],447,474,17,col,188);
+ bar(92,136,170,335,'#714456',96);bar(92,136,170,335,'#c98b78',89);
+ bar(92,136,170,335,'#f9dfbc',19);dot(92,136,21,cream());
+ c.save();c.translate(...el);c.rotate(angle);
+ let g=c.createLinearGradient(0,-37,0,34);g.addColorStop(0,'#ffd0a3');g.addColorStop(1,'#ce8266');
+ shape('M-8 -38 Q72 -43 183 -21 L205 -21 Q225 -32 244 -31 L282 -48 Q299 -49 295 -36 L267 -19 L307 -26 Q324 -23 316 -13 L273 -6 L321 -9 Q336 -5 327 7 L278 10 L306 11 Q317 22 301 21 L275 20 L289 23 Q296 30 280 30 L247 25 Q234 28 201 17 Q91 36 0 39 Q-44 36 -40 1 Q-40 -28 -8 -38Z',g,'#ffcaa7',2);
+ for(let d of [-1,1])bar(6,d*11,193,d*8,'#ffe4be',9);
+ oval(316,1,10,5,'#ffe0c6');c.restore();
+ dot(...el,24,'#fbe8c9');dot(...el,12,'#c89070');
+ let attach=pt(54,-16);
+ muscle([112,119],attach,18+13*q,'#db4851');muscle([65,148],pt(-30,14),20-6*q,'#a94d68');
+ let b=[(112+attach[0])/2,(119+attach[1])/2];
+ bar(...b,209,122,soft,1.6);tag(q>.08?'Flexor contracts|Cơ gấp co':'Flexor|Cơ gấp',209,99,144,q>.08?mot:white);
+ bar(102,246,63,337,soft,1.6);tag(q>.08?'Extensor relaxes|Cơ duỗi giãn':'Extensor|Cơ duỗi',85,379,162);
+ if(s.contact){oval(...tip,15+4*Math.sin(v*5),15+4*Math.sin(v*5),col+'33',col,2)}
+ if(s.hot&&v>=11&&v<22)send([tip,pt(222,3),pt(128,-4),pt(15,-6),[127,200],[93,120]],(v-11)/10,sen,mode===1);
+ if(s.cord&&v>=28&&v<35.25)send([[78,113],[117,161],b],(v-28)/6.3,mot,mode===2);
+ if(q>.4){c.save();c.setLineDash([5,7]);bar(484,369,tip[0]+12,tip[1]+15,'#82f4d7aa',2);c.restore();vec(489,323,tip[0]+58,tip[1]+34,O,4)}
+ if(v>=42)tag(s.motor?'Hand withdrawn|Tay đã rụt lại':'No withdrawal|Tay không rụt lại',183,473,266,s.motor?O:gold,19)
+}
+function cream(){return '#ffe4bc'}
+function brain(s){
+ c.save();c.translate(1051,94);
+ shape('M-79 8 C-104 -17 -80 -49 -55 -47 Q-40 -73 -7 -58 Q29 -77 52 -49 Q89 -44 79 -12 Q108 22 65 39 Q40 62 6 39 L-8 62 L-26 52 L-21 28 Q-70 50 -79 8Z',s.brain?'#a577cc':'#514c7a',up,3);
+ for(let j=-2;j<=2;j++){let x=j*25;shape('M'+x+' -37 q-20 16 0 26 t-3 33',null,'#cfb1eb',3)}
+ if(s.brain)glow(19,-13,gold,24);c.restore()
+}
+function circuit(v,s){
+ brain(s);tag(s.brain?'Pain perception|Nhận biết đau':'Brain|Não',1082,184,193,up);
+ oval(951,342,164,113,'#9ca8c6','#e4ecff',4);
+ shape('M946 329 Q897 277 854 269 Q866 326 908 344 Q822 407 887 420 L951 371 L1010 420 Q1073 415 995 344 Q1031 321 1040 269 Q984 286 960 329Z','#685482','#e0bdef',3);
+ dot(951,346,7,'#d8d3f4');
+ tag('Spinal cord|Tủy sống',962,481,169,white,18);
+ let sensory=[[597,258],[685,258],[754,258],[806,277],[875,300]],motor=[[889,393],[827,421],[753,421],[691,421],[603,421]];
+ let ascending=[[875,300],[981,323],[971,235],[959,166],[1013,110]];
+ let arrival=s.hot?(v-14)/6.9:-1;
+ send(sensory,arrival,sen,mode===1);
+ oval(745,243,19,11,'#19728e',sen);bar(745,253,745,258,sen,4);
+ tag('Sensory neuron|Neuron cảm giác',684,190,192,sen);
+ tag('Skin|Da',613,299,78,sen,15);
+ for(let i=-1;i<=1;i++)bar(597,258,579,258+16*i,sen,3);
+ send([[875,300],[918,318],[901,354],[889,393]],s.cord?(v-21)/6.8:-1,O);
+ send(motor,s.cord?(v-28)/6.5:-1,mot,mode===2);
+ for(let [x,y,col] of [[875,300,sen],[901,354,O],[889,393,mot]])oval(x,y,10,9,col,white,1);
+ muscle([573,421],[646,421],13+7*s.flex,'#d54b62');
+ tag('Motor neuron|Neuron vận động',712,461,197,mot);
+ tag('Interneuron|Neuron trung gian',710,353,197,O);bar(811,353,888,354,O,1.4);
+ if(s.cord&&v>=28&&v<35)glow(890,393,mot,21);
+ send(ascending,s.cord?(v-22)/15:-1,up);
+ tag('To the brain|Đường lên não',866,151,156,up);
+ vec(680,278,720,278,sen,2);vec(732,402,690,402,mot,2);
+ lab('Spinal pathway|Đường phản xạ tủy',743,47,21,white);
+ if(v>=42)tag(!s.hot?'No pain signal|Không có tín hiệu đau':mode===1?'Input blocked|Đường vào bị ngắt':mode===2?'Output blocked|Đường ra bị ngắt':'Intact pathway|Đường truyền nguyên vẹn',717,97,276,s.motor?O:gold,17)
+}
+function receptor(v,s){
+ lab('Skin · magnified|Phóng to da',875,39,22,O);
+ let heat=s.hot?'#fb8253':gold;
+ box(710,100,339,41,heat,10);tag('Surface|Bề mặt',881,108,154,white,16);
+ box(590,150,580,301,'#864952',24);box(590,147,580,59,'#eaa981',16);
+ for(let i=0;i<14;i++)oval(611+41*i,180,16,12,'#bc6960','#f5c690',1.4);
+ for(let i=0;i<3;i++){
+ let a=766+105*i;
+ pipe([[864,376],[844,306],[a,247],[a+12,191]],sen,6);
+ for(let j of [-1,1]){bar(a,250,a+j*28,214,sen,4);dot(a+j*28,214,6,sen)}
+ if(s.hot&&v>8){let p=(v-8)*(stimulus===2?.72:.36)%1;glow(...travel([[a+12,190],[a,247],[844,306],[864,376]],p),gold,18)}
+ }
+ pipe([[864,376],[916,397],[1112,397]],sen,10);
+ if(s.hot&&v>9)stream([[864,376],[916,397],[1112,397]],(v-9)*.42,gold,stimulus===2?5:3,6);
+ tag('Epidermis|Biểu bì',655,174,125);bar(746,317,758,254,white,1.5);
+ tag('Free nerve endings|Đầu tận cùng tự do',718,334,228,sen);
+ tag('Sensory fiber|Sợi cảm giác',1022,344,199,sen);
+ lab(s.hot?'Nociceptor activated|Thụ thể đau được kích hoạt':'Warmth only in this model|Trong mô hình chỉ có cảm giác ấm',878,484,18,gold,557)
+}
+function junction(v,s){
+ let f=v-21;
+ lab('Spinal synapse · magnified|Phóng to synapse tủy sống',870,39,22,O,575);
+ shape('M778 96 L778 136 Q615 149 625 285 L1123 285 Q1125 154 965 136 L965 96','#184862',sen,4);
+ box(623,377,501,75,'#236061',15);bar(636,377,1111,377,O,4);
+ tag('Presynaptic terminal|Cúc tận cùng trước synapse',898,118,288,sen,17);
+ for(let x of [805,955]){
+ for(let j of [-1,1])box(x+j*12-7,264,14,44,up,5);
+ vec(x,334,x,240,up,2);
+ if(f<3.5)stream([[x,332],[x,223]],f*.64,up,3,6)
+ }
+ for(let x of [722,880,1030]){
+ let y=201+55*curve((f-1.5)/1.5);
+ if(f<3){oval(x,y,30,30,'#0d3045',gold,3);for(let i=0;i<6;i++)dot(x+17*Math.cos(i*1.047),y+17*Math.sin(i*1.047),5,gold)}
+ else{bar(x-22,285,x+22,285,'#184862',7);shape('M'+(x-22)+' 285 q22 -56 44 0',null,gold,3);
+ for(let i=0;i<5;i++){let z=curve((f-3-i*.13)/1.9);dot(x+(i-2)*16*z,272+z*(i===2?89:52+6*Math.cos(i)),5,gold)}}
+ for(let j of [-1,1])box(x+j*(f>5.2?16:10)-8,361,16,40,O,6);
+ if(f>5.2)glow(x,418,O,22)
+ }
+ tag('Ca²⁺',676,322,82,up);
+ lab('Interneuron|Neuron trung gian',872,479,17,O);
+ text(one('Transmitter|Chất dẫn truyền'),876,177,15,gold)
+}
+function draw(v){
+ let k=Math.min(6,Math.floor(v/7)),s=state(v);
+ c.lineCap='round';c.lineJoin='round';box(0,0,1200,532,ink,0);
+ box(0,0,547,532,panel,20);box(559,0,641,532,panel,20);
+ arm(v,s);c.save();c.beginPath();c.roundRect(559,0,641,532,20);c.clip();
+ circuit(v,s);
+ if(k===1||k===3&&s.cord){
+ let q=curve((v-k*7)/.65)*curve(((k+1)*7-v)/.65);
+ c.save();c.globalAlpha=q;box(559,0,641,532,panel,0);c.translate(880,266);c.scale(.72+.28*q,.72+.28*q);c.translate(-880,-266);
+ if(k===1)receptor(v,s);else junction(v,s);
+ c.restore()
+ }
+ c.restore();
+ if(k!==step){
+ step=k;let caption=phases[k][1+level];
+ if(!s.hot&&k>=1)caption=warm;
+ else if(mode===1&&k>=2)caption=sBlock;
+ else if(mode===2&&k>=4)caption=mBlock;
+ if(stimulus===2&&k===1)caption='Stronger stimulation produces more frequent impulses in this example. Each action potential keeps its amplitude.|Ở ví dụ này, kích thích mạnh hơn tạo xung với tần số cao hơn. Biên độ từng điện thế hoạt động vẫn giữ nguyên.';
+ $('note').innerHTML='<div>'+html(caption)+'</div>';
+ let key=k===3&&s.cord?[[sen,'Sensory terminal|Cúc cảm giác'],[up,'Ca²⁺'],[gold,'Neurotransmitter|Chất dẫn truyền'],[O,'Receptor|Thụ thể']]:[[sen,'Sensory|Cảm giác'],[O,'Interneuron|Trung gian'],[mot,'Motor|Vận động'],[up,'Ascending|Lên não'],[gold,'Slowed model|Mô hình quay chậm']];
+ $('key').innerHTML=key.map(([col,a])=>'<span style="color:'+col+'">● '+one(a)+'</span>').join('');
+ [...$('tabs').children].forEach((a,i)=>a.classList.toggle('on',i===k))}
+ $('seek').value=v;$('time').textContent=Math.floor(v)+' / 49 s';$('play').textContent=one(running?'Pause|Dừng':'Play|Phát')
+}
+function ui(){
+ $('heading').innerHTML=html('Reflex arc|Cung phản xạ');
+ group('langs',['EN · VI','EN','VI'],lang,i=>{lang=i;ui()});
+ group('levels',['Basic|THCS','Advanced|THPT'],level,i=>{level=i;ui()},true);
+ group('stim',['Warm|Ấm','Hot|Nóng','Hotter|Nóng hơn'],stimulus,i=>{stimulus=i;ui()},true);
+ group('mode',['Intact|Bình thường','Sensory block|Ngắt cảm giác','Motor block|Ngắt vận động'],mode,i=>{mode=i;ui()},true);
+ for(let [id,s] of [['stim','Stimulus|Kích thích'],['mode','Pathway|Đường truyền']]){let a=document.createElement('label');a.innerHTML=html(s);$(id).prepend(a)}
+ group('tabs',phases.map(p=>p[0]),step,i=>{t=i*7+((i===1||i===3)?.7:0);draw(t)},true);
+ for(let [id,s] of Object.entries({reset:'Restart|Xem lại',prev:'Previous|Trước',next:'Next|Tiếp',full:'Fullscreen|Toàn màn hình',speed:'Speed|Tốc độ',seek:'Time|Thời gian',cv:'Click to pause or play|Bấm để dừng hoặc phát'})){$(id).title=one(s);$(id).setAttribute('aria-label',one(s))}
+ $('seek').max=49;step=-1;draw(t)
+}
+for(let i=1;i<=8;i++)$('speed').add(new Option(i/4+'×',i/4));$('speed').value='1';
+$('play').onclick=cv.onclick=()=>{running=!running;draw(t)};
+$('prev').onclick=()=>{t=Math.max(0,(step-1)*7);draw(t)};
+$('next').onclick=()=>{t=(step+1)*7%duration();draw(t)};
+$('reset').onclick=()=>{t=0;running=true;draw(t)};
+$('seek').oninput=()=>{running=false;t=+$('seek').value;draw(t)};
+$('full').onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen?.().catch(()=>window.open(location.href,'_blank','noopener'));
+function tick(now){if(running){t=(t+Math.min(.2,(now-(last??now))/1000)*Number($('speed').value))%duration();draw(t)}last=now;requestAnimationFrame(tick)}
+ui();requestAnimationFrame(tick);
+</script></html>
